@@ -17,12 +17,12 @@ else
     @testset "threaded multifrontal ($(Threads.nthreads()) threads)" begin
         @testset "threaded == serial (identical factors & solution)" begin
             for A in (
-                    poisson2d(24), poisson3d(8), poisson3d(12), randmat(800, 6),
-                    arrowband(800, 4), blockdiag((poisson2d(6) for _ in 1:200)...),
-                    sparse(ComplexF64.(poisson2d(20)) + im * I),
-                )
-                Fs = multifrontal_lu(A; check = false, threaded = false)
-                Ft = threaded_lu(A; check = false)
+                        poisson2d(24), poisson3d(8), poisson3d(12), randmat(800, 6),
+                        arrowband(800, 4), blockdiag((poisson2d(6) for _ in 1:200)...),
+                        sparse(ComplexF64.(poisson2d(20)) + im * I),
+                    ), relax in (0, 4)
+                Fs = multifrontal_lu(A; relax, check = false, threaded = false)
+                Ft = threaded_lu(A; relax, check = false)
                 @test Fs.L.colptr == Ft.L.colptr && Fs.L.rowval == Ft.L.rowval
                 @test Fs.U.colptr == Ft.U.colptr && Fs.U.rowval == Ft.U.rowval
                 @test Fs.L.nzval == Ft.L.nzval && Fs.U.nzval == Ft.U.nzval
