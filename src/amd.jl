@@ -11,7 +11,6 @@
 # reproduces AMD-quality fill (see test/amd_test.jl).
 
 @inline _flip(x::Int) = -x - 2
-@inline _unflip(x::Int) = x < 0 ? _flip(x) : x
 
 # w-mark management: keep marks strictly above `mark`; reset on overflow.
 @inline function _wclear(mark::Int, lemax::Int, w::Vector{Int}, n::Int)
